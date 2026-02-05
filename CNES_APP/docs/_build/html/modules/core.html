@@ -1,0 +1,327 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Core Modules &mdash; CNES_APP 1.0.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=8d563738"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="core.filepath_handler" href="generated/core.filepath_handler.html" />
+    <link rel="prev" title="CNES_APP Sphinx Documentation" href="../index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            CNES_APP
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Modules:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Core Modules</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="generated/core.filepath_handler.html">core.filepath_handler</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#module-core.filepath_handler">FilePath Handler</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#core.filepath_handler.FilePathHandler"><code class="docutils literal notranslate"><span class="pre">FilePathHandler</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#core.filepath_handler.FilePathHandler.get_base_path"><code class="docutils literal notranslate"><span class="pre">FilePathHandler.get_base_path()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#core.filepath_handler.FilePathHandler.get_class_diagram_md"><code class="docutils literal notranslate"><span class="pre">FilePathHandler.get_class_diagram_md()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#core.filepath_handler.FilePathHandler.get_class_diagram_svg"><code class="docutils literal notranslate"><span class="pre">FilePathHandler.get_class_diagram_svg()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#core.filepath_handler.FilePathHandler.get_class_diagram_svg_old"><code class="docutils literal notranslate"><span class="pre">FilePathHandler.get_class_diagram_svg_old()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#core.filepath_handler.FilePathHandler.get_core_path"><code class="docutils literal notranslate"><span class="pre">FilePathHandler.get_core_path()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#core.filepath_handler.FilePathHandler.get_data_input_path"><code class="docutils literal notranslate"><span class="pre">FilePathHandler.get_data_input_path()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#core.filepath_handler.FilePathHandler.get_data_output_path"><code class="docutils literal notranslate"><span class="pre">FilePathHandler.get_data_output_path()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#core.filepath_handler.FilePathHandler.get_diagram_path"><code class="docutils literal notranslate"><span class="pre">FilePathHandler.get_diagram_path()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#core.filepath_handler.FilePathHandler.get_extracted_images_path"><code class="docutils literal notranslate"><span class="pre">FilePathHandler.get_extracted_images_path()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#core.filepath_handler.FilePathHandler.get_flowchart_diagram_md"><code class="docutils literal notranslate"><span class="pre">FilePathHandler.get_flowchart_diagram_md()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#core.filepath_handler.FilePathHandler.get_flowchart_diagram_svg"><code class="docutils literal notranslate"><span class="pre">FilePathHandler.get_flowchart_diagram_svg()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#core.filepath_handler.FilePathHandler.get_flowchart_diagram_svg_old"><code class="docutils literal notranslate"><span class="pre">FilePathHandler.get_flowchart_diagram_svg_old()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#core.filepath_handler.FilePathHandler.get_quiz_input_csv"><code class="docutils literal notranslate"><span class="pre">FilePathHandler.get_quiz_input_csv()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#core.filepath_handler.FilePathHandler.get_quiz_results_csv"><code class="docutils literal notranslate"><span class="pre">FilePathHandler.get_quiz_results_csv()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#core.filepath_handler.FilePathHandler.get_word_data_json"><code class="docutils literal notranslate"><span class="pre">FilePathHandler.get_word_data_json()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#core.filepath_handler.FilePathHandler.get_word_data_yaml"><code class="docutils literal notranslate"><span class="pre">FilePathHandler.get_word_data_yaml()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="quiz.html">Quiz Modules</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ui.html">UI Modules</a></li>
+<li class="toctree-l1"><a class="reference internal" href="services.html">Services Modules</a></li>
+<li class="toctree-l1"><a class="reference internal" href="word.html">Word Modules</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">CNES_APP</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Core Modules</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/modules/core.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="core-modules">
+<h1>Core Modules<a class="headerlink" href="#core-modules" title="Link to this heading"></a></h1>
+<p>This section describes the core modules of CNES_APP.</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/core.filepath_handler.html#module-core.filepath_handler" title="core.filepath_handler"><code class="xref py py-obj docutils literal notranslate"><span class="pre">core.filepath_handler</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+<section id="module-core.filepath_handler">
+<span id="filepath-handler"></span><h2>FilePath Handler<a class="headerlink" href="#module-core.filepath_handler" title="Link to this heading"></a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="core.filepath_handler.FilePathHandler">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">core.filepath_handler.</span></span><span class="sig-name descname"><span class="pre">FilePathHandler</span></span><a class="headerlink" href="#core.filepath_handler.FilePathHandler" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Gestionnaire de chemins de fichiers pour l’application
+Gère les chemins pour les deux environements : compilé (.exe) et non compilé (main.py)</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="core.filepath_handler.FilePathHandler.get_base_path">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">get_base_path</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#core.filepath_handler.FilePathHandler.get_base_path" title="Link to this definition"></a></dt>
+<dd><p>Obtient le chemin de base en fonction du contexte d’exécution.
+Si l’application est exécutée en tant que bundle (frozen), retourne le répertoire de l’exécutable.
+Si exécutée en tant que script Python normal, retourne le répertoire racine du projet (CNES_APP).</p>
+<dl class="simple">
+<dt>Returns:</dt><dd><p>(str) project_root : Chemin de base de l’application</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="core.filepath_handler.FilePathHandler.get_class_diagram_md">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">get_class_diagram_md</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#core.filepath_handler.FilePathHandler.get_class_diagram_md" title="Link to this definition"></a></dt>
+<dd><p>Retourne le chemin vers le fichier class_diagram.md</p>
+<dl class="simple">
+<dt>Returns:</dt><dd><p>(str) : Chemin complet vers le fichier class_diagram.md</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="core.filepath_handler.FilePathHandler.get_class_diagram_svg">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">get_class_diagram_svg</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#core.filepath_handler.FilePathHandler.get_class_diagram_svg" title="Link to this definition"></a></dt>
+<dd><p>Retourne le chemin vers le fichier image_class_diagram.svg</p>
+<dl class="simple">
+<dt>Returns:</dt><dd><p>(str) : Chemin complet vers le fichier image_class_diagram.svg</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="core.filepath_handler.FilePathHandler.get_class_diagram_svg_old">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">get_class_diagram_svg_old</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#core.filepath_handler.FilePathHandler.get_class_diagram_svg_old" title="Link to this definition"></a></dt>
+<dd><p>Retourne le chemin vers le fichier image_class_diagram-1.svg</p>
+<dl class="simple">
+<dt>Returns:</dt><dd><p>(str) : Chemin complet vers le fichier image_class_diagram-1.svg</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="core.filepath_handler.FilePathHandler.get_core_path">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">get_core_path</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#core.filepath_handler.FilePathHandler.get_core_path" title="Link to this definition"></a></dt>
+<dd><p>Retourne le chemin vers le répertoire core</p>
+<dl class="simple">
+<dt>Returns:</dt><dd><p>(str) : Chemin complet vers le répertoire core</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="core.filepath_handler.FilePathHandler.get_data_input_path">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">get_data_input_path</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">filename</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#core.filepath_handler.FilePathHandler.get_data_input_path" title="Link to this definition"></a></dt>
+<dd><p>Retourne le chemin pour les fichiers de données : input</p>
+<dl class="simple">
+<dt>Args:</dt><dd><p>(str, optional) filename : Nom de fichier spécifique, si None retourne le répertoire d’entrée</p>
+</dd>
+<dt>Returns:</dt><dd><p>(str) input_dir : Chemin vers le fichier ou répertoire d’entrée</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="core.filepath_handler.FilePathHandler.get_data_output_path">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">get_data_output_path</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">filename</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#core.filepath_handler.FilePathHandler.get_data_output_path" title="Link to this definition"></a></dt>
+<dd><p>Retourne le chemin pour les fichiers de données : output</p>
+<dl class="simple">
+<dt>Args:</dt><dd><p>(str, optional) filename : Nom de fichier spécifique, si None retourne le répertoire de sortie</p>
+</dd>
+<dt>Returns:</dt><dd><p>(str) : Chemin vers le fichier ou répertoire d’entrée</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="core.filepath_handler.FilePathHandler.get_diagram_path">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">get_diagram_path</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">filename</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#core.filepath_handler.FilePathHandler.get_diagram_path" title="Link to this definition"></a></dt>
+<dd><p>Retourne le chemin pour les fichiers de diagrammes</p>
+<dl class="simple">
+<dt>Args:</dt><dd><p>(str, optional) filename : Nom de fichier diagramme spécifique, si None retourne le répertoire des diagrammes</p>
+</dd>
+<dt>Returns:</dt><dd><p>(str) : Chemin complet vers le fichier diagramme ou répertoire</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="core.filepath_handler.FilePathHandler.get_extracted_images_path">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">get_extracted_images_path</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">filename</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#core.filepath_handler.FilePathHandler.get_extracted_images_path" title="Link to this definition"></a></dt>
+<dd><p>Retourne le chemin pour le répertoire des images extraites</p>
+<dl class="simple">
+<dt>Args:</dt><dd><p>(str, optional) filename : Nom de fichier image spécifique, si None retourne le répertoire des images</p>
+</dd>
+<dt>Returns:</dt><dd><p>(str) : Chemin complet vers le fichier image ou répertoire</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="core.filepath_handler.FilePathHandler.get_flowchart_diagram_md">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">get_flowchart_diagram_md</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#core.filepath_handler.FilePathHandler.get_flowchart_diagram_md" title="Link to this definition"></a></dt>
+<dd><p>Retourne le chemin vers le fichier flowChart_diagram.md</p>
+<dl class="simple">
+<dt>Returns:</dt><dd><p>(str) : Chemin complet vers le fichier flowChart_diagram.md</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="core.filepath_handler.FilePathHandler.get_flowchart_diagram_svg">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">get_flowchart_diagram_svg</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#core.filepath_handler.FilePathHandler.get_flowchart_diagram_svg" title="Link to this definition"></a></dt>
+<dd><p>Retourne le chemin vers le fichier image_flowchart_diagram.svg</p>
+<dl class="simple">
+<dt>Returns:</dt><dd><p>(str) : Chemin complet vers le fichier image_flowchart_diagram.svg</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="core.filepath_handler.FilePathHandler.get_flowchart_diagram_svg_old">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">get_flowchart_diagram_svg_old</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#core.filepath_handler.FilePathHandler.get_flowchart_diagram_svg_old" title="Link to this definition"></a></dt>
+<dd><p>Retourne le chemin vers le fichier image_flowchart_diagram-1.svg</p>
+<dl class="simple">
+<dt>Returns:</dt><dd><p>(str) : Chemin complet vers le fichier image_flowchart_diagram-1.svg</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="core.filepath_handler.FilePathHandler.get_quiz_input_csv">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">get_quiz_input_csv</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#core.filepath_handler.FilePathHandler.get_quiz_input_csv" title="Link to this definition"></a></dt>
+<dd><p>Retourne le chemin vers le fichier d’entrée : Quizz.csv</p>
+<dl class="simple">
+<dt>Returns:</dt><dd><p>(str) : Chemin complet vers le fichier Quizz.csv</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="core.filepath_handler.FilePathHandler.get_quiz_results_csv">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">get_quiz_results_csv</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#core.filepath_handler.FilePathHandler.get_quiz_results_csv" title="Link to this definition"></a></dt>
+<dd><p>Retourne le chemin vers le fichier de sortie : Quizz_Results.csv</p>
+<dl class="simple">
+<dt>Returns:</dt><dd><p>(str) : Chemin complet vers le fichier Quizz_Results.csv</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="core.filepath_handler.FilePathHandler.get_word_data_json">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">get_word_data_json</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#core.filepath_handler.FilePathHandler.get_word_data_json" title="Link to this definition"></a></dt>
+<dd><p>Retourne le chemin vers le fichier de sortie : Word_Data.json</p>
+<dl class="simple">
+<dt>Returns:</dt><dd><p>(str) : Chemin complet vers le fichier Word_Data.json</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="core.filepath_handler.FilePathHandler.get_word_data_yaml">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">get_word_data_yaml</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#core.filepath_handler.FilePathHandler.get_word_data_yaml" title="Link to this definition"></a></dt>
+<dd><p>Retourne le chemin vers le fichier de sortie Word_Data.yaml</p>
+<dl class="simple">
+<dt>Returns:</dt><dd><p>(str) : Chemin complet vers le fichier Word_Data.yaml</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../index.html" class="btn btn-neutral float-left" title="CNES_APP Sphinx Documentation" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="generated/core.filepath_handler.html" class="btn btn-neutral float-right" title="core.filepath_handler" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Thomas Brousse.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,348 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quiz Modules &mdash; CNES_APP 1.0.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=8d563738"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="core.Quiz.question" href="generated/core.Quiz.question.html" />
+    <link rel="prev" title="core.filepath_handler" href="generated/core.filepath_handler.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            CNES_APP
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Modules:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="core.html">Core Modules</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Quiz Modules</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="generated/core.Quiz.question.html">core.Quiz.question</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/core.Quiz.quiz.html">core.Quiz.quiz</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/core.Quiz.result.html">core.Quiz.result</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/core.Quiz.statistics.html">core.Quiz.statistics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/core.Quiz.user.html">core.Quiz.user</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#module-core.Quiz.quiz">Quiz Module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#core.Quiz.quiz.Quiz"><code class="docutils literal notranslate"><span class="pre">Quiz</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#core.Quiz.quiz.Quiz.answer_question"><code class="docutils literal notranslate"><span class="pre">Quiz.answer_question()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#core.Quiz.quiz.Quiz.calculate_score"><code class="docutils literal notranslate"><span class="pre">Quiz.calculate_score()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#core.Quiz.quiz.Quiz.load_from_csv"><code class="docutils literal notranslate"><span class="pre">Quiz.load_from_csv()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#core.Quiz.quiz.Quiz.save_results_to_csv"><code class="docutils literal notranslate"><span class="pre">Quiz.save_results_to_csv()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#module-core.Quiz.user">User Module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#core.Quiz.user.User"><code class="docutils literal notranslate"><span class="pre">User</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#core.Quiz.user.User.answer"><code class="docutils literal notranslate"><span class="pre">User.answer()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#module-core.Quiz.question">Question Module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#core.Quiz.question.Question"><code class="docutils literal notranslate"><span class="pre">Question</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#core.Quiz.question.Question.is_correct"><code class="docutils literal notranslate"><span class="pre">Question.is_correct()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#module-core.Quiz.result">Result Module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#core.Quiz.result.Result"><code class="docutils literal notranslate"><span class="pre">Result</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#module-core.Quiz.statistics">Statistics Module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#core.Quiz.statistics.Statistics"><code class="docutils literal notranslate"><span class="pre">Statistics</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#core.Quiz.statistics.Statistics.load_scores_from_csv"><code class="docutils literal notranslate"><span class="pre">Statistics.load_scores_from_csv()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#core.Quiz.statistics.Statistics.overall_accuracy"><code class="docutils literal notranslate"><span class="pre">Statistics.overall_accuracy()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#core.Quiz.statistics.Statistics.score_by_theme"><code class="docutils literal notranslate"><span class="pre">Statistics.score_by_theme()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="ui.html">UI Modules</a></li>
+<li class="toctree-l1"><a class="reference internal" href="services.html">Services Modules</a></li>
+<li class="toctree-l1"><a class="reference internal" href="word.html">Word Modules</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">CNES_APP</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Quiz Modules</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/modules/quiz.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="quiz-modules">
+<h1>Quiz Modules<a class="headerlink" href="#quiz-modules" title="Link to this heading"></a></h1>
+<p>This section describes the quiz modules of CNES_APP.</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#module-core.Quiz.question" title="core.Quiz.question"><code class="xref py py-obj docutils literal notranslate"><span class="pre">core.Quiz.question</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#module-core.Quiz.quiz" title="core.Quiz.quiz"><code class="xref py py-obj docutils literal notranslate"><span class="pre">core.Quiz.quiz</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#module-core.Quiz.result" title="core.Quiz.result"><code class="xref py py-obj docutils literal notranslate"><span class="pre">core.Quiz.result</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#module-core.Quiz.statistics" title="core.Quiz.statistics"><code class="xref py py-obj docutils literal notranslate"><span class="pre">core.Quiz.statistics</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#module-core.Quiz.user" title="core.Quiz.user"><code class="xref py py-obj docutils literal notranslate"><span class="pre">core.Quiz.user</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+<section id="module-core.Quiz.quiz">
+<span id="quiz-module"></span><h2>Quiz Module<a class="headerlink" href="#module-core.Quiz.quiz" title="Link to this heading"></a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="core.Quiz.quiz.Quiz">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">core.Quiz.quiz.</span></span><span class="sig-name descname"><span class="pre">Quiz</span></span><a class="headerlink" href="#core.Quiz.quiz.Quiz" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Classe Quiz : gère le chargement des questions, les réponses et le score.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="core.Quiz.quiz.Quiz.answer_question">
+<span class="sig-name descname"><span class="pre">answer_question</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">question_index</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">response</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#core.Quiz.quiz.Quiz.answer_question" title="Link to this definition"></a></dt>
+<dd><p>Enregistre la réponse d’une question et crée un l’objet Result correspondant</p>
+<dl class="simple">
+<dt>Args :</dt><dd><p>(int) question_index    : index de la question
+(str) response          : réponse de l’utilisateur</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="core.Quiz.quiz.Quiz.calculate_score">
+<span class="sig-name descname"><span class="pre">calculate_score</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#core.Quiz.quiz.Quiz.calculate_score" title="Link to this definition"></a></dt>
+<dd><p>Calcule le score total basé sur les résultats stockés</p>
+<dl class="simple">
+<dt>Returns :</dt><dd><p>(int) score : Nombre de questions correctes/nombre total de questions</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="core.Quiz.quiz.Quiz.load_from_csv">
+<span class="sig-name descname"><span class="pre">load_from_csv</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">csv_file</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#core.Quiz.quiz.Quiz.load_from_csv" title="Link to this definition"></a></dt>
+<dd><p>Charge les questions depuis un fichier CSV.
+Format de CSV attendu : question;possibilités : choix1;choix2;choix3 … ;reponse;theme</p>
+<dl class="simple">
+<dt>Args :</dt><dd><p>str csv_file : filepath du csv de lecture</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="core.Quiz.quiz.Quiz.save_results_to_csv">
+<span class="sig-name descname"><span class="pre">save_results_to_csv</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">user</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">csv_file</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#core.Quiz.quiz.Quiz.save_results_to_csv" title="Link to this definition"></a></dt>
+<dd><p>Sauvegarde les résultats du quiz pour un utilisateur dans un fichier CSV
+Format CSV : question_text;correct;theme;username</p>
+<dl class="simple">
+<dt>Args<span class="classifier"></span></dt><dd><p>(User) user     : Utilisateur concerné
+(str) csv_file  : filepath csv écriture</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="module-core.Quiz.user">
+<span id="user-module"></span><h2>User Module<a class="headerlink" href="#module-core.Quiz.user" title="Link to this heading"></a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="core.Quiz.user.User">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">core.Quiz.user.</span></span><span class="sig-name descname"><span class="pre">User</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">username</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#core.Quiz.user.User" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Représente un utilisateur du quiz
+Args:</p>
+<blockquote>
+<div><p>(str) username : nom d’utilisateur</p>
+</div></blockquote>
+<dl class="py method">
+<dt class="sig sig-object py" id="core.Quiz.user.User.answer">
+<span class="sig-name descname"><span class="pre">answer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">question_text</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">response</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#core.Quiz.user.User.answer" title="Link to this definition"></a></dt>
+<dd><p>Stocke la réponse donnée par l’utilisateur</p>
+<dl class="simple">
+<dt>Args:</dt><dd><p>(str) question_text : texte de la question
+(str) response : réponse donnée</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="module-core.Quiz.question">
+<span id="question-module"></span><h2>Question Module<a class="headerlink" href="#module-core.Quiz.question" title="Link to this heading"></a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="core.Quiz.question.Question">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">core.Quiz.question.</span></span><span class="sig-name descname"><span class="pre">Question</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">text</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">choices</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">answer</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">theme</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#core.Quiz.question.Question" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Classe pour les questions du quiz :
+Args :</p>
+<blockquote>
+<div><p>(str) text      : texte de la question
+(list) choices  : liste de réponses possibles
+(str) answer    : réponse correcte
+(str) theme     : thème de la question</p>
+</div></blockquote>
+<dl class="py method">
+<dt class="sig sig-object py" id="core.Quiz.question.Question.is_correct">
+<span class="sig-name descname"><span class="pre">is_correct</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">response</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#core.Quiz.question.Question.is_correct" title="Link to this definition"></a></dt>
+<dd><p>Check si la réponse est correcte</p>
+<dl class="simple">
+<dt>Args :</dt><dd><p>(str) response : Réponse donnée par l’utilisateur</p>
+</dd>
+<dt>Returns<span class="classifier"></span></dt><dd><p>(bool) : True si la réponse est bonne, False sinon</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="module-core.Quiz.result">
+<span id="result-module"></span><h2>Result Module<a class="headerlink" href="#module-core.Quiz.result" title="Link to this heading"></a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="core.Quiz.result.Result">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">core.Quiz.result.</span></span><span class="sig-name descname"><span class="pre">Result</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">question_text</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">user_response</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">correct</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">theme</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#core.Quiz.result.Result" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Représente le résultat d’une question :</p>
+<dl class="simple">
+<dt>Args :</dt><dd><p>(str) question_text 
+(str) user_response
+(bool) correct 
+(str) theme</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-core.Quiz.statistics">
+<span id="statistics-module"></span><h2>Statistics Module<a class="headerlink" href="#module-core.Quiz.statistics" title="Link to this heading"></a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="core.Quiz.statistics.Statistics">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">core.Quiz.statistics.</span></span><span class="sig-name descname"><span class="pre">Statistics</span></span><a class="headerlink" href="#core.Quiz.statistics.Statistics" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Méthodes d’analyse les résultats des utilisateurs</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="core.Quiz.statistics.Statistics.load_scores_from_csv">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">load_scores_from_csv</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">csv_path</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#core.Quiz.statistics.Statistics.load_scores_from_csv" title="Link to this definition"></a></dt>
+<dd><p>Lit le CSV des résultats et retourne un dictionnaire des scores des différents utilisateur</p>
+<dl class="simple">
+<dt>Args:</dt><dd><p>(str) csv_path : filepath vers le fichier CSV</p>
+</dd>
+<dt>Returns:</dt><dd><p>(dict[str, int]) : dictionnaire des scores par utilisateur</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="core.Quiz.statistics.Statistics.overall_accuracy">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">overall_accuracy</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">results</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#core.Quiz.statistics.Statistics.overall_accuracy" title="Link to this definition"></a></dt>
+<dd><p>Retourne le pourcentage (%int) : réponses correctes / total questions</p>
+<dl class="simple">
+<dt>Args:</dt><dd><p>(list[Result]) results : Liste d’objets Result</p>
+</dd>
+<dt>Returns:</dt><dd><p>(int) : Pourcentage de réponses correctes</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="core.Quiz.statistics.Statistics.score_by_theme">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">score_by_theme</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">results</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#core.Quiz.statistics.Statistics.score_by_theme" title="Link to this definition"></a></dt>
+<dd><p>Retourne un dictionnaire de scores par thèmes</p>
+<dl class="simple">
+<dt>Args :</dt><dd><p>(list[Result]) results : Liste d’objets Result</p>
+</dd>
+<dt>Returns :</dt><dd><p>(dict[str, int]): dictionnaire avec les thèmes comme clés et les scores comme valeurs</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="generated/core.filepath_handler.html" class="btn btn-neutral float-left" title="core.filepath_handler" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="generated/core.Quiz.question.html" class="btn btn-neutral float-right" title="core.Quiz.question" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Thomas Brousse.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

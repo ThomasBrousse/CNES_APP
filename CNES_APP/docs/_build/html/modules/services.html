@@ -1,0 +1,886 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Services Modules &mdash; CNES_APP 1.0.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=8d563738"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="core.Services.diagram_service" href="generated/core.Services.diagram_service.html" />
+    <link rel="prev" title="core.UI.windows.quiz_windows.user_window" href="generated/core.UI.windows.quiz_windows.user_window.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            CNES_APP
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Modules:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="core.html">Core Modules</a></li>
+<li class="toctree-l1"><a class="reference internal" href="quiz.html">Quiz Modules</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ui.html">UI Modules</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Services Modules</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="generated/core.Services.diagram_service.html">core.Services.diagram_service</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/core.Services.doc_service.html">core.Services.doc_service</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/core.Services.test_service.html">core.Services.test_service</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#module-core.Services.diagram_service">Diagram Service</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#core.Services.diagram_service.append_associations_to_diagram"><code class="docutils literal notranslate"><span class="pre">append_associations_to_diagram()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#core.Services.diagram_service.detect_associations"><code class="docutils literal notranslate"><span class="pre">detect_associations()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#core.Services.diagram_service.generate_class_diagram"><code class="docutils literal notranslate"><span class="pre">generate_class_diagram()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#core.Services.diagram_service.get_full_name"><code class="docutils literal notranslate"><span class="pre">get_full_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#core.Services.diagram_service.is_frozen"><code class="docutils literal notranslate"><span class="pre">is_frozen()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#core.Services.diagram_service.open_svg"><code class="docutils literal notranslate"><span class="pre">open_svg()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#core.Services.diagram_service.run_pymermaider"><code class="docutils literal notranslate"><span class="pre">run_pymermaider()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#core.Services.diagram_service.visualize_diagram"><code class="docutils literal notranslate"><span class="pre">visualize_diagram()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#module-core.Services.doc_service">Document Service</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#core.Services.doc_service.DocService"><code class="docutils literal notranslate"><span class="pre">DocService</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#core.Services.doc_service.DocService.build_html"><code class="docutils literal notranslate"><span class="pre">DocService.build_html()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#core.Services.doc_service.DocService.check_sphinx_installation"><code class="docutils literal notranslate"><span class="pre">DocService.check_sphinx_installation()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#core.Services.doc_service.DocService.clean_build"><code class="docutils literal notranslate"><span class="pre">DocService.clean_build()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#core.Services.doc_service.DocService.install_sphinx"><code class="docutils literal notranslate"><span class="pre">DocService.install_sphinx()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#core.Services.doc_service.DocService.open_docs"><code class="docutils literal notranslate"><span class="pre">DocService.open_docs()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#core.Services.doc_service.DocService.update_docs"><code class="docutils literal notranslate"><span class="pre">DocService.update_docs()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#core.Services.doc_service.main"><code class="docutils literal notranslate"><span class="pre">main()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#module-core.Services.test_service">Test Service</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#core.Services.test_service.TestDiagramService"><code class="docutils literal notranslate"><span class="pre">TestDiagramService</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#core.Services.test_service.TestDiagramService.temp_core_path"><code class="docutils literal notranslate"><span class="pre">TestDiagramService.temp_core_path()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#core.Services.test_service.TestDiagramService.temp_diagram_path"><code class="docutils literal notranslate"><span class="pre">TestDiagramService.temp_diagram_path()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#core.Services.test_service.TestDiagramService.test_append_associations_file_error"><code class="docutils literal notranslate"><span class="pre">TestDiagramService.test_append_associations_file_error()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#core.Services.test_service.TestDiagramService.test_append_associations_no_fence"><code class="docutils literal notranslate"><span class="pre">TestDiagramService.test_append_associations_no_fence()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#core.Services.test_service.TestDiagramService.test_append_associations_success"><code class="docutils literal notranslate"><span class="pre">TestDiagramService.test_append_associations_success()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#core.Services.test_service.TestDiagramService.test_detect_associations_basic"><code class="docutils literal notranslate"><span class="pre">TestDiagramService.test_detect_associations_basic()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#core.Services.test_service.TestDiagramService.test_generate_class_diagram_failure"><code class="docutils literal notranslate"><span class="pre">TestDiagramService.test_generate_class_diagram_failure()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#core.Services.test_service.TestDiagramService.test_generate_class_diagram_install_retry"><code class="docutils literal notranslate"><span class="pre">TestDiagramService.test_generate_class_diagram_install_retry()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#core.Services.test_service.TestDiagramService.test_generate_class_diagram_success"><code class="docutils literal notranslate"><span class="pre">TestDiagramService.test_generate_class_diagram_success()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#core.Services.test_service.TestDiagramService.test_get_full_name_attribute"><code class="docutils literal notranslate"><span class="pre">TestDiagramService.test_get_full_name_attribute()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#core.Services.test_service.TestDiagramService.test_get_full_name_name"><code class="docutils literal notranslate"><span class="pre">TestDiagramService.test_get_full_name_name()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#core.Services.test_service.TestDiagramService.test_get_full_name_none"><code class="docutils literal notranslate"><span class="pre">TestDiagramService.test_get_full_name_none()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#core.Services.test_service.TestDiagramService.test_visualize_diagram_class_success"><code class="docutils literal notranslate"><span class="pre">TestDiagramService.test_visualize_diagram_class_success()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#core.Services.test_service.TestDiagramService.test_visualize_diagram_flowchart_success"><code class="docutils literal notranslate"><span class="pre">TestDiagramService.test_visualize_diagram_flowchart_success()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#core.Services.test_service.TestDiagramService.test_visualize_diagram_install_retry"><code class="docutils literal notranslate"><span class="pre">TestDiagramService.test_visualize_diagram_install_retry()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#core.Services.test_service.TestDiagramService.test_visualize_diagram_invalid_type"><code class="docutils literal notranslate"><span class="pre">TestDiagramService.test_visualize_diagram_invalid_type()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#core.Services.test_service.TestDiagramService.test_visualize_diagram_missing_file"><code class="docutils literal notranslate"><span class="pre">TestDiagramService.test_visualize_diagram_missing_file()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#core.Services.test_service.TestDocService"><code class="docutils literal notranslate"><span class="pre">TestDocService</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#core.Services.test_service.TestDocService.doc_service"><code class="docutils literal notranslate"><span class="pre">TestDocService.doc_service()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#core.Services.test_service.TestDocService.temp_project_root"><code class="docutils literal notranslate"><span class="pre">TestDocService.temp_project_root()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#core.Services.test_service.TestDocService.test_build_html_failure"><code class="docutils literal notranslate"><span class="pre">TestDocService.test_build_html_failure()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#core.Services.test_service.TestDocService.test_build_html_no_docs_dir"><code class="docutils literal notranslate"><span class="pre">TestDocService.test_build_html_no_docs_dir()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#core.Services.test_service.TestDocService.test_build_html_no_sphinx"><code class="docutils literal notranslate"><span class="pre">TestDocService.test_build_html_no_sphinx()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#core.Services.test_service.TestDocService.test_build_html_success"><code class="docutils literal notranslate"><span class="pre">TestDocService.test_build_html_success()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#core.Services.test_service.TestDocService.test_check_sphinx_installation_failure"><code class="docutils literal notranslate"><span class="pre">TestDocService.test_check_sphinx_installation_failure()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#core.Services.test_service.TestDocService.test_check_sphinx_installation_success"><code class="docutils literal notranslate"><span class="pre">TestDocService.test_check_sphinx_installation_success()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#core.Services.test_service.TestDocService.test_clean_build_existing_dir"><code class="docutils literal notranslate"><span class="pre">TestDocService.test_clean_build_existing_dir()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#core.Services.test_service.TestDocService.test_clean_build_nonexistent_dir"><code class="docutils literal notranslate"><span class="pre">TestDocService.test_clean_build_nonexistent_dir()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#core.Services.test_service.TestDocService.test_init_custom_root"><code class="docutils literal notranslate"><span class="pre">TestDocService.test_init_custom_root()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#core.Services.test_service.TestDocService.test_init_default"><code class="docutils literal notranslate"><span class="pre">TestDocService.test_init_default()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#core.Services.test_service.TestDocService.test_install_sphinx_failure"><code class="docutils literal notranslate"><span class="pre">TestDocService.test_install_sphinx_failure()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#core.Services.test_service.TestDocService.test_install_sphinx_success"><code class="docutils literal notranslate"><span class="pre">TestDocService.test_install_sphinx_success()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#core.Services.test_service.TestDocService.test_open_docs_no_index_file"><code class="docutils literal notranslate"><span class="pre">TestDocService.test_open_docs_no_index_file()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#core.Services.test_service.TestDocService.test_open_docs_posix_success"><code class="docutils literal notranslate"><span class="pre">TestDocService.test_open_docs_posix_success()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#core.Services.test_service.TestDocService.test_open_docs_windows_success"><code class="docutils literal notranslate"><span class="pre">TestDocService.test_open_docs_windows_success()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#core.Services.test_service.TestDocService.test_update_docs_clean_failure"><code class="docutils literal notranslate"><span class="pre">TestDocService.test_update_docs_clean_failure()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#core.Services.test_service.TestDocService.test_update_docs_success"><code class="docutils literal notranslate"><span class="pre">TestDocService.test_update_docs_success()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#core.Services.test_service.TestJsonExport"><code class="docutils literal notranslate"><span class="pre">TestJsonExport</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#core.Services.test_service.TestJsonExport.temp_json_file"><code class="docutils literal notranslate"><span class="pre">TestJsonExport.temp_json_file()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#core.Services.test_service.TestJsonExport.test_export_to_json"><code class="docutils literal notranslate"><span class="pre">TestJsonExport.test_export_to_json()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#core.Services.test_service.TestQuestion"><code class="docutils literal notranslate"><span class="pre">TestQuestion</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#core.Services.test_service.TestQuestion.test_init"><code class="docutils literal notranslate"><span class="pre">TestQuestion.test_init()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#core.Services.test_service.TestQuestion.test_is_correct_false"><code class="docutils literal notranslate"><span class="pre">TestQuestion.test_is_correct_false()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#core.Services.test_service.TestQuestion.test_is_correct_true"><code class="docutils literal notranslate"><span class="pre">TestQuestion.test_is_correct_true()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#core.Services.test_service.TestQuiz"><code class="docutils literal notranslate"><span class="pre">TestQuiz</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#core.Services.test_service.TestQuiz.quiz"><code class="docutils literal notranslate"><span class="pre">TestQuiz.quiz()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#core.Services.test_service.TestQuiz.temp_csv_file"><code class="docutils literal notranslate"><span class="pre">TestQuiz.temp_csv_file()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#core.Services.test_service.TestQuiz.test_answer_question"><code class="docutils literal notranslate"><span class="pre">TestQuiz.test_answer_question()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#core.Services.test_service.TestQuiz.test_calculate_score"><code class="docutils literal notranslate"><span class="pre">TestQuiz.test_calculate_score()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#core.Services.test_service.TestQuiz.test_init"><code class="docutils literal notranslate"><span class="pre">TestQuiz.test_init()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#core.Services.test_service.TestQuiz.test_load_from_csv"><code class="docutils literal notranslate"><span class="pre">TestQuiz.test_load_from_csv()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#core.Services.test_service.TestQuiz.test_save_results_to_csv"><code class="docutils literal notranslate"><span class="pre">TestQuiz.test_save_results_to_csv()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#core.Services.test_service.TestResult"><code class="docutils literal notranslate"><span class="pre">TestResult</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#core.Services.test_service.TestResult.test_init"><code class="docutils literal notranslate"><span class="pre">TestResult.test_init()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#core.Services.test_service.TestStatistics"><code class="docutils literal notranslate"><span class="pre">TestStatistics</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#core.Services.test_service.TestStatistics.temp_csv_file"><code class="docutils literal notranslate"><span class="pre">TestStatistics.temp_csv_file()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#core.Services.test_service.TestStatistics.test_load_scores_from_csv"><code class="docutils literal notranslate"><span class="pre">TestStatistics.test_load_scores_from_csv()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#core.Services.test_service.TestStatistics.test_load_scores_from_csv_not_found"><code class="docutils literal notranslate"><span class="pre">TestStatistics.test_load_scores_from_csv_not_found()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#core.Services.test_service.TestStatistics.test_overall_accuracy"><code class="docutils literal notranslate"><span class="pre">TestStatistics.test_overall_accuracy()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#core.Services.test_service.TestStatistics.test_overall_accuracy_empty"><code class="docutils literal notranslate"><span class="pre">TestStatistics.test_overall_accuracy_empty()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#core.Services.test_service.TestStatistics.test_score_by_theme"><code class="docutils literal notranslate"><span class="pre">TestStatistics.test_score_by_theme()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#core.Services.test_service.TestUser"><code class="docutils literal notranslate"><span class="pre">TestUser</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#core.Services.test_service.TestUser.test_answer"><code class="docutils literal notranslate"><span class="pre">TestUser.test_answer()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#core.Services.test_service.TestUser.test_init"><code class="docutils literal notranslate"><span class="pre">TestUser.test_init()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#core.Services.test_service.TestWindowManager"><code class="docutils literal notranslate"><span class="pre">TestWindowManager</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#core.Services.test_service.TestWindowManager.test_init"><code class="docutils literal notranslate"><span class="pre">TestWindowManager.test_init()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#core.Services.test_service.TestWindowManager.test_switch_main"><code class="docutils literal notranslate"><span class="pre">TestWindowManager.test_switch_main()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#core.Services.test_service.TestWordReader"><code class="docutils literal notranslate"><span class="pre">TestWordReader</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#core.Services.test_service.TestWordReader.temp_docx_file"><code class="docutils literal notranslate"><span class="pre">TestWordReader.temp_docx_file()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#core.Services.test_service.TestWordReader.test_read_word_document"><code class="docutils literal notranslate"><span class="pre">TestWordReader.test_read_word_document()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#core.Services.test_service.TestYamlExport"><code class="docutils literal notranslate"><span class="pre">TestYamlExport</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#core.Services.test_service.TestYamlExport.temp_yaml_file"><code class="docutils literal notranslate"><span class="pre">TestYamlExport.temp_yaml_file()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#core.Services.test_service.TestYamlExport.test_export_to_yaml"><code class="docutils literal notranslate"><span class="pre">TestYamlExport.test_export_to_yaml()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="word.html">Word Modules</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">CNES_APP</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Services Modules</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/modules/services.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="services-modules">
+<h1>Services Modules<a class="headerlink" href="#services-modules" title="Link to this heading"></a></h1>
+<p>This section describes the service modules of CNES_APP.</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#module-core.Services.diagram_service" title="core.Services.diagram_service"><code class="xref py py-obj docutils literal notranslate"><span class="pre">core.Services.diagram_service</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#module-core.Services.doc_service" title="core.Services.doc_service"><code class="xref py py-obj docutils literal notranslate"><span class="pre">core.Services.doc_service</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#module-core.Services.test_service" title="core.Services.test_service"><code class="xref py py-obj docutils literal notranslate"><span class="pre">core.Services.test_service</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+<section id="module-core.Services.diagram_service">
+<span id="diagram-service"></span><h2>Diagram Service<a class="headerlink" href="#module-core.Services.diagram_service" title="Link to this heading"></a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="core.Services.diagram_service.append_associations_to_diagram">
+<span class="sig-prename descclassname"><span class="pre">core.Services.diagram_service.</span></span><span class="sig-name descname"><span class="pre">append_associations_to_diagram</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">diagram_path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">relationships</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#core.Services.diagram_service.append_associations_to_diagram" title="Link to this definition"></a></dt>
+<dd><p>Ajoute les liens d’associations et compositions entre classe au diagrame de classe Mermaid
+Remove aussi les relations déjà existantes pour éviter les doublons</p>
+<dl class="simple">
+<dt>Args:</dt><dd><p>(str) diagram_path : chemin vers le fichier diagramme
+(dict) relationships : dictionnaire des relations</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="core.Services.diagram_service.detect_associations">
+<span class="sig-prename descclassname"><span class="pre">core.Services.diagram_service.</span></span><span class="sig-name descname"><span class="pre">detect_associations</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">core_path</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#core.Services.diagram_service.detect_associations" title="Link to this definition"></a></dt>
+<dd><p>Parse Python files in core_path to detect class associations and compositions via AST.
+Returns a dict with ‘associations’ and ‘compositions’ sets.
+Each set contains tuples (class_name, associated_class, relationship_type).</p>
+<dl class="simple">
+<dt>Args:</dt><dd><p>(str) core_path : chemin vers le répertoire core</p>
+</dd>
+<dt>Returns:</dt><dd><p>(dict) : dictionnaire avec ‘associations’ et ‘compositions’</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="core.Services.diagram_service.generate_class_diagram">
+<span class="sig-prename descclassname"><span class="pre">core.Services.diagram_service.</span></span><span class="sig-name descname"><span class="pre">generate_class_diagram</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#core.Services.diagram_service.generate_class_diagram" title="Link to this definition"></a></dt>
+<dd><p>Auto-create class diagram from the core directory using pymermaider lib :
+(<a class="reference external" href="https://github.com/diceroll123/pymermaider">https://github.com/diceroll123/pymermaider</a>)
+Enhanced to detect and include associations and composition between classes (AI driven solution for detect_associations() method)
+Files are available in : diagram file</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="core.Services.diagram_service.get_full_name">
+<span class="sig-prename descclassname"><span class="pre">core.Services.diagram_service.</span></span><span class="sig-name descname"><span class="pre">get_full_name</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">node</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#core.Services.diagram_service.get_full_name" title="Link to this definition"></a></dt>
+<dd><p>Get the full dotted name of an AST node.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><p>(ast.AST) node : noeud AST</p>
+</dd>
+<dt>Returns:</dt><dd><p>(str or None) : nom complet du noeud ou None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="core.Services.diagram_service.is_frozen">
+<span class="sig-prename descclassname"><span class="pre">core.Services.diagram_service.</span></span><span class="sig-name descname"><span class="pre">is_frozen</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#core.Services.diagram_service.is_frozen" title="Link to this definition"></a></dt>
+<dd><p>Check si l’appli run à partir de frozen executable (lancé via le .exe)</p>
+<dl class="simple">
+<dt>Returns:</dt><dd><p>(bool) : True if running as frozen, False sinon</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="core.Services.diagram_service.open_svg">
+<span class="sig-prename descclassname"><span class="pre">core.Services.diagram_service.</span></span><span class="sig-name descname"><span class="pre">open_svg</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">diagram_type</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#core.Services.diagram_service.open_svg" title="Link to this definition"></a></dt>
+<dd><p>Ouvre le diagrame svg dans le navigateur par défaut
+Convertis le filepath du svg en url oubrable sur navigateur</p>
+<dl class="simple">
+<dt>Args:</dt><dd><p>diagram_type (str): Type of diagram to open (‘class’ or ‘flowchart’)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="core.Services.diagram_service.run_pymermaider">
+<span class="sig-prename descclassname"><span class="pre">core.Services.diagram_service.</span></span><span class="sig-name descname"><span class="pre">run_pymermaider</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">core_path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">exclude_path</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#core.Services.diagram_service.run_pymermaider" title="Link to this definition"></a></dt>
+<dd><p>Essaye de run pymermaider, soit en tant que subprocess (main.py) ou en direct (.exe)</p>
+<dl class="simple">
+<dt>Args:</dt><dd><p>(str) core_path : chemin vers le répertoire core
+(str) output_path : chemin de sortie du diagramme
+(str) exclude_path : chemin à exclure</p>
+</dd>
+<dt>Returns:</dt><dd><p>(tuple[int, str]) : code de retour et message d’erreur</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="core.Services.diagram_service.visualize_diagram">
+<span class="sig-prename descclassname"><span class="pre">core.Services.diagram_service.</span></span><span class="sig-name descname"><span class="pre">visualize_diagram</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">diagram_type</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#core.Services.diagram_service.visualize_diagram" title="Link to this definition"></a></dt>
+<dd><p>Visualise le diagrame généré en .md en svg 
+SVG utilisé pour résoudre les problèmes de résolution d’images
+Utilise la lirairie mermaid-cli disponible ici :
+(<a class="reference external" href="https://github.com/seigok/mermaid-cli-python">https://github.com/seigok/mermaid-cli-python</a>)</p>
+<dl class="simple">
+<dt>Args:</dt><dd><p>(str) diagram_type : type de diagramme (‘class’ or ‘flowchart’)</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-core.Services.doc_service">
+<span id="document-service"></span><h2>Document Service<a class="headerlink" href="#module-core.Services.doc_service" title="Link to this heading"></a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="core.Services.doc_service.DocService">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">core.Services.doc_service.</span></span><span class="sig-name descname"><span class="pre">DocService</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">project_root</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#core.Services.doc_service.DocService" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<dl class="simple">
+<dt>Script pour manager de la documentation Sphinx :</dt><dd><p>-Installer lib/extensions
+-Build HTML (Doc disponible à : docs_buildhtmlindex.html)</p>
+</dd>
+</dl>
+<p>Exemple de commande shell : python doc_service.py open
+Available commands : python doc_service.py {build, clean, update, open, install}</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="core.Services.doc_service.DocService.build_html">
+<span class="sig-name descname"><span class="pre">build_html</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#core.Services.doc_service.DocService.build_html" title="Link to this definition"></a></dt>
+<dd><p>Construit la doc HTML en utilisant sphinx-build</p>
+<dl class="simple">
+<dt>Returns:</dt><dd><p>(bool) : True si la construction réussit, False sinon</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="core.Services.doc_service.DocService.check_sphinx_installation">
+<span class="sig-name descname"><span class="pre">check_sphinx_installation</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#core.Services.doc_service.DocService.check_sphinx_installation" title="Link to this definition"></a></dt>
+<dd><p>Check si Sphinx est installé et disponile</p>
+<dl class="simple">
+<dt>Returns:</dt><dd><p>(bool) : True si Sphinx est installé, False sinon</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="core.Services.doc_service.DocService.clean_build">
+<span class="sig-name descname"><span class="pre">clean_build</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#core.Services.doc_service.DocService.clean_build" title="Link to this definition"></a></dt>
+<dd><p>Clean _build directory</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="core.Services.doc_service.DocService.install_sphinx">
+<span class="sig-name descname"><span class="pre">install_sphinx</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#core.Services.doc_service.DocService.install_sphinx" title="Link to this definition"></a></dt>
+<dd><p>Installe Sphinx et les extensions requises</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="core.Services.doc_service.DocService.open_docs">
+<span class="sig-name descname"><span class="pre">open_docs</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#core.Services.doc_service.DocService.open_docs" title="Link to this definition"></a></dt>
+<dd><p>Ouvre la doc construite HTML dans le navigateur par défaut
+Doc HTML disponible : docs_buildhtmlindex.html</p>
+<dl class="simple">
+<dt>Returns:</dt><dd><p>(bool) : True si l’ouverture réussit, False sinon</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="core.Services.doc_service.DocService.update_docs">
+<span class="sig-name descname"><span class="pre">update_docs</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#core.Services.doc_service.DocService.update_docs" title="Link to this definition"></a></dt>
+<dd><p>Clean + build</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="core.Services.doc_service.main">
+<span class="sig-prename descclassname"><span class="pre">core.Services.doc_service.</span></span><span class="sig-name descname"><span class="pre">main</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#core.Services.doc_service.main" title="Link to this definition"></a></dt>
+<dd><p>Appels des fonctions par le terminal
+Commands :</p>
+<blockquote>
+<div><p>“build”, “clean”, “update”, “open”, “install”</p>
+</div></blockquote>
+</dd></dl>
+
+</section>
+<section id="module-core.Services.test_service">
+<span id="test-service"></span><h2>Test Service<a class="headerlink" href="#module-core.Services.test_service" title="Link to this heading"></a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="core.Services.test_service.TestDiagramService">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">core.Services.test_service.</span></span><span class="sig-name descname"><span class="pre">TestDiagramService</span></span><a class="headerlink" href="#core.Services.test_service.TestDiagramService" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Test class for diagram_service functions using pytest</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="core.Services.test_service.TestDiagramService.temp_core_path">
+<span class="sig-name descname"><span class="pre">temp_core_path</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">tmp_path</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#core.Services.test_service.TestDiagramService.temp_core_path" title="Link to this definition"></a></dt>
+<dd><p>Create temporary core directory structure</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="core.Services.test_service.TestDiagramService.temp_diagram_path">
+<span class="sig-name descname"><span class="pre">temp_diagram_path</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">tmp_path</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#core.Services.test_service.TestDiagramService.temp_diagram_path" title="Link to this definition"></a></dt>
+<dd><p>Create temporary diagram file</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="core.Services.test_service.TestDiagramService.test_append_associations_file_error">
+<span class="sig-name descname"><span class="pre">test_append_associations_file_error</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mock_file</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">temp_diagram_path</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#core.Services.test_service.TestDiagramService.test_append_associations_file_error" title="Link to this definition"></a></dt>
+<dd><p>Test appending associations with file error</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="core.Services.test_service.TestDiagramService.test_append_associations_no_fence">
+<span class="sig-name descname"><span class="pre">test_append_associations_no_fence</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mock_file</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">temp_diagram_path</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#core.Services.test_service.TestDiagramService.test_append_associations_no_fence" title="Link to this definition"></a></dt>
+<dd><p>Test appending associations when no closing fence found</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="core.Services.test_service.TestDiagramService.test_append_associations_success">
+<span class="sig-name descname"><span class="pre">test_append_associations_success</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mock_file</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">temp_diagram_path</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#core.Services.test_service.TestDiagramService.test_append_associations_success" title="Link to this definition"></a></dt>
+<dd><p>Test successful appending of associations to diagram</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="core.Services.test_service.TestDiagramService.test_detect_associations_basic">
+<span class="sig-name descname"><span class="pre">test_detect_associations_basic</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">temp_core_path</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#core.Services.test_service.TestDiagramService.test_detect_associations_basic" title="Link to this definition"></a></dt>
+<dd><p>Test basic association detection</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="core.Services.test_service.TestDiagramService.test_generate_class_diagram_failure">
+<span class="sig-name descname"><span class="pre">test_generate_class_diagram_failure</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mock_append</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mock_run</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">temp_core_path</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#core.Services.test_service.TestDiagramService.test_generate_class_diagram_failure" title="Link to this definition"></a></dt>
+<dd><p>Test class diagram generation failure</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="core.Services.test_service.TestDiagramService.test_generate_class_diagram_install_retry">
+<span class="sig-name descname"><span class="pre">test_generate_class_diagram_install_retry</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mock_append</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mock_run</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">temp_core_path</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#core.Services.test_service.TestDiagramService.test_generate_class_diagram_install_retry" title="Link to this definition"></a></dt>
+<dd><p>Test class diagram generation with installation retry</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="core.Services.test_service.TestDiagramService.test_generate_class_diagram_success">
+<span class="sig-name descname"><span class="pre">test_generate_class_diagram_success</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mock_append</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mock_run</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">temp_core_path</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#core.Services.test_service.TestDiagramService.test_generate_class_diagram_success" title="Link to this definition"></a></dt>
+<dd><p>Test successful class diagram generation</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="core.Services.test_service.TestDiagramService.test_get_full_name_attribute">
+<span class="sig-name descname"><span class="pre">test_get_full_name_attribute</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#core.Services.test_service.TestDiagramService.test_get_full_name_attribute" title="Link to this definition"></a></dt>
+<dd><p>Test get_full_name with Attribute node</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="core.Services.test_service.TestDiagramService.test_get_full_name_name">
+<span class="sig-name descname"><span class="pre">test_get_full_name_name</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#core.Services.test_service.TestDiagramService.test_get_full_name_name" title="Link to this definition"></a></dt>
+<dd><p>Test get_full_name with Name node</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="core.Services.test_service.TestDiagramService.test_get_full_name_none">
+<span class="sig-name descname"><span class="pre">test_get_full_name_none</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#core.Services.test_service.TestDiagramService.test_get_full_name_none" title="Link to this definition"></a></dt>
+<dd><p>Test get_full_name with unsupported node</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="core.Services.test_service.TestDiagramService.test_visualize_diagram_class_success">
+<span class="sig-name descname"><span class="pre">test_visualize_diagram_class_success</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mock_render</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mock_exists</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#core.Services.test_service.TestDiagramService.test_visualize_diagram_class_success" title="Link to this definition"></a></dt>
+<dd><p>Test successful class diagram visualization</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="core.Services.test_service.TestDiagramService.test_visualize_diagram_flowchart_success">
+<span class="sig-name descname"><span class="pre">test_visualize_diagram_flowchart_success</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mock_render</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mock_exists</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#core.Services.test_service.TestDiagramService.test_visualize_diagram_flowchart_success" title="Link to this definition"></a></dt>
+<dd><p>Test successful flowchart visualization</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="core.Services.test_service.TestDiagramService.test_visualize_diagram_install_retry">
+<span class="sig-name descname"><span class="pre">test_visualize_diagram_install_retry</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#core.Services.test_service.TestDiagramService.test_visualize_diagram_install_retry" title="Link to this definition"></a></dt>
+<dd><p>Test visualization with mermaid-cli installation - skipped due to complexity</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="core.Services.test_service.TestDiagramService.test_visualize_diagram_invalid_type">
+<span class="sig-name descname"><span class="pre">test_visualize_diagram_invalid_type</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mock_exists</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#core.Services.test_service.TestDiagramService.test_visualize_diagram_invalid_type" title="Link to this definition"></a></dt>
+<dd><p>Test visualize_diagram with invalid diagram type</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="core.Services.test_service.TestDiagramService.test_visualize_diagram_missing_file">
+<span class="sig-name descname"><span class="pre">test_visualize_diagram_missing_file</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mock_exists</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#core.Services.test_service.TestDiagramService.test_visualize_diagram_missing_file" title="Link to this definition"></a></dt>
+<dd><p>Test visualization when diagram file doesn’t exist</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="core.Services.test_service.TestDocService">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">core.Services.test_service.</span></span><span class="sig-name descname"><span class="pre">TestDocService</span></span><a class="headerlink" href="#core.Services.test_service.TestDocService" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Test class for DocService using pytest</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="core.Services.test_service.TestDocService.doc_service">
+<span class="sig-name descname"><span class="pre">doc_service</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">temp_project_root</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#core.Services.test_service.TestDocService.doc_service" title="Link to this definition"></a></dt>
+<dd><p>Create DocService instance with temporary project root</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="core.Services.test_service.TestDocService.temp_project_root">
+<span class="sig-name descname"><span class="pre">temp_project_root</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">tmp_path</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#core.Services.test_service.TestDocService.temp_project_root" title="Link to this definition"></a></dt>
+<dd><p>Create a temporary project structure for testing</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="core.Services.test_service.TestDocService.test_build_html_failure">
+<span class="sig-name descname"><span class="pre">test_build_html_failure</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mock_check</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mock_run</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">doc_service</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">temp_project_root</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#core.Services.test_service.TestDocService.test_build_html_failure" title="Link to this definition"></a></dt>
+<dd><p>Test failed HTML build</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="core.Services.test_service.TestDocService.test_build_html_no_docs_dir">
+<span class="sig-name descname"><span class="pre">test_build_html_no_docs_dir</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mock_check</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">doc_service</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tmp_path</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#core.Services.test_service.TestDocService.test_build_html_no_docs_dir" title="Link to this definition"></a></dt>
+<dd><p>Test build_html when docs directory doesn’t exist</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="core.Services.test_service.TestDocService.test_build_html_no_sphinx">
+<span class="sig-name descname"><span class="pre">test_build_html_no_sphinx</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mock_check</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">doc_service</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#core.Services.test_service.TestDocService.test_build_html_no_sphinx" title="Link to this definition"></a></dt>
+<dd><p>Test build_html when Sphinx is not available</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="core.Services.test_service.TestDocService.test_build_html_success">
+<span class="sig-name descname"><span class="pre">test_build_html_success</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mock_check</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mock_run</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">doc_service</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">temp_project_root</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#core.Services.test_service.TestDocService.test_build_html_success" title="Link to this definition"></a></dt>
+<dd><p>Test successful HTML build</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="core.Services.test_service.TestDocService.test_check_sphinx_installation_failure">
+<span class="sig-name descname"><span class="pre">test_check_sphinx_installation_failure</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mock_run</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">doc_service</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#core.Services.test_service.TestDocService.test_check_sphinx_installation_failure" title="Link to this definition"></a></dt>
+<dd><p>Test failed Sphinx installation check</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="core.Services.test_service.TestDocService.test_check_sphinx_installation_success">
+<span class="sig-name descname"><span class="pre">test_check_sphinx_installation_success</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mock_run</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">doc_service</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#core.Services.test_service.TestDocService.test_check_sphinx_installation_success" title="Link to this definition"></a></dt>
+<dd><p>Test successful Sphinx installation check</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="core.Services.test_service.TestDocService.test_clean_build_existing_dir">
+<span class="sig-name descname"><span class="pre">test_clean_build_existing_dir</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">doc_service</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">temp_project_root</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#core.Services.test_service.TestDocService.test_clean_build_existing_dir" title="Link to this definition"></a></dt>
+<dd><p>Test cleaning existing build directory</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="core.Services.test_service.TestDocService.test_clean_build_nonexistent_dir">
+<span class="sig-name descname"><span class="pre">test_clean_build_nonexistent_dir</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">doc_service</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tmp_path</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#core.Services.test_service.TestDocService.test_clean_build_nonexistent_dir" title="Link to this definition"></a></dt>
+<dd><p>Test cleaning non-existent build directory</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="core.Services.test_service.TestDocService.test_init_custom_root">
+<span class="sig-name descname"><span class="pre">test_init_custom_root</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">temp_project_root</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#core.Services.test_service.TestDocService.test_init_custom_root" title="Link to this definition"></a></dt>
+<dd><p>Test DocService initialization with custom project root</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="core.Services.test_service.TestDocService.test_init_default">
+<span class="sig-name descname"><span class="pre">test_init_default</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#core.Services.test_service.TestDocService.test_init_default" title="Link to this definition"></a></dt>
+<dd><p>Test DocService initialization with default project root</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="core.Services.test_service.TestDocService.test_install_sphinx_failure">
+<span class="sig-name descname"><span class="pre">test_install_sphinx_failure</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mock_check_call</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">doc_service</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#core.Services.test_service.TestDocService.test_install_sphinx_failure" title="Link to this definition"></a></dt>
+<dd><p>Test failed Sphinx installation</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="core.Services.test_service.TestDocService.test_install_sphinx_success">
+<span class="sig-name descname"><span class="pre">test_install_sphinx_success</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mock_check_call</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">doc_service</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#core.Services.test_service.TestDocService.test_install_sphinx_success" title="Link to this definition"></a></dt>
+<dd><p>Test successful Sphinx installation</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="core.Services.test_service.TestDocService.test_open_docs_no_index_file">
+<span class="sig-name descname"><span class="pre">test_open_docs_no_index_file</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">doc_service</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tmp_path</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#core.Services.test_service.TestDocService.test_open_docs_no_index_file" title="Link to this definition"></a></dt>
+<dd><p>Test opening docs when index file doesn’t exist</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="core.Services.test_service.TestDocService.test_open_docs_posix_success">
+<span class="sig-name descname"><span class="pre">test_open_docs_posix_success</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mock_run</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">doc_service</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">temp_project_root</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#core.Services.test_service.TestDocService.test_open_docs_posix_success" title="Link to this definition"></a></dt>
+<dd><p>Test opening docs on POSIX systems</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="core.Services.test_service.TestDocService.test_open_docs_windows_success">
+<span class="sig-name descname"><span class="pre">test_open_docs_windows_success</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mock_startfile</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">doc_service</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">temp_project_root</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#core.Services.test_service.TestDocService.test_open_docs_windows_success" title="Link to this definition"></a></dt>
+<dd><p>Test opening docs on Windows</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="core.Services.test_service.TestDocService.test_update_docs_clean_failure">
+<span class="sig-name descname"><span class="pre">test_update_docs_clean_failure</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mock_build</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mock_clean</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">doc_service</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#core.Services.test_service.TestDocService.test_update_docs_clean_failure" title="Link to this definition"></a></dt>
+<dd><p>Test documentation update when clean fails</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="core.Services.test_service.TestDocService.test_update_docs_success">
+<span class="sig-name descname"><span class="pre">test_update_docs_success</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mock_build</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mock_clean</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">doc_service</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#core.Services.test_service.TestDocService.test_update_docs_success" title="Link to this definition"></a></dt>
+<dd><p>Test successful documentation update</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="core.Services.test_service.TestJsonExport">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">core.Services.test_service.</span></span><span class="sig-name descname"><span class="pre">TestJsonExport</span></span><a class="headerlink" href="#core.Services.test_service.TestJsonExport" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Test class for json_export functions using pytest</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="core.Services.test_service.TestJsonExport.temp_json_file">
+<span class="sig-name descname"><span class="pre">temp_json_file</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">tmp_path</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#core.Services.test_service.TestJsonExport.temp_json_file" title="Link to this definition"></a></dt>
+<dd><p>Create a temporary JSON file for testing</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="core.Services.test_service.TestJsonExport.test_export_to_json">
+<span class="sig-name descname"><span class="pre">test_export_to_json</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mock_json_dump</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mock_file</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">temp_json_file</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#core.Services.test_service.TestJsonExport.test_export_to_json" title="Link to this definition"></a></dt>
+<dd><p>Test exporting data to JSON</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="core.Services.test_service.TestQuestion">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">core.Services.test_service.</span></span><span class="sig-name descname"><span class="pre">TestQuestion</span></span><a class="headerlink" href="#core.Services.test_service.TestQuestion" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Test class for Question using pytest</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="core.Services.test_service.TestQuestion.test_init">
+<span class="sig-name descname"><span class="pre">test_init</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#core.Services.test_service.TestQuestion.test_init" title="Link to this definition"></a></dt>
+<dd><p>Test Question initialization</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="core.Services.test_service.TestQuestion.test_is_correct_false">
+<span class="sig-name descname"><span class="pre">test_is_correct_false</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#core.Services.test_service.TestQuestion.test_is_correct_false" title="Link to this definition"></a></dt>
+<dd><p>Test is_correct with incorrect answer</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="core.Services.test_service.TestQuestion.test_is_correct_true">
+<span class="sig-name descname"><span class="pre">test_is_correct_true</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#core.Services.test_service.TestQuestion.test_is_correct_true" title="Link to this definition"></a></dt>
+<dd><p>Test is_correct with correct answer</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="core.Services.test_service.TestQuiz">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">core.Services.test_service.</span></span><span class="sig-name descname"><span class="pre">TestQuiz</span></span><a class="headerlink" href="#core.Services.test_service.TestQuiz" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Test class for Quiz using pytest</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="core.Services.test_service.TestQuiz.quiz">
+<span class="sig-name descname"><span class="pre">quiz</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#core.Services.test_service.TestQuiz.quiz" title="Link to this definition"></a></dt>
+<dd><p>Create a Quiz instance for testing</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="core.Services.test_service.TestQuiz.temp_csv_file">
+<span class="sig-name descname"><span class="pre">temp_csv_file</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">tmp_path</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#core.Services.test_service.TestQuiz.temp_csv_file" title="Link to this definition"></a></dt>
+<dd><p>Create a temporary CSV file for testing</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="core.Services.test_service.TestQuiz.test_answer_question">
+<span class="sig-name descname"><span class="pre">test_answer_question</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">quiz</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#core.Services.test_service.TestQuiz.test_answer_question" title="Link to this definition"></a></dt>
+<dd><p>Test answering a question</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="core.Services.test_service.TestQuiz.test_calculate_score">
+<span class="sig-name descname"><span class="pre">test_calculate_score</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">quiz</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#core.Services.test_service.TestQuiz.test_calculate_score" title="Link to this definition"></a></dt>
+<dd><p>Test score calculation</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="core.Services.test_service.TestQuiz.test_init">
+<span class="sig-name descname"><span class="pre">test_init</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">quiz</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#core.Services.test_service.TestQuiz.test_init" title="Link to this definition"></a></dt>
+<dd><p>Test Quiz initialization</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="core.Services.test_service.TestQuiz.test_load_from_csv">
+<span class="sig-name descname"><span class="pre">test_load_from_csv</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">quiz</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">temp_csv_file</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#core.Services.test_service.TestQuiz.test_load_from_csv" title="Link to this definition"></a></dt>
+<dd><p>Test loading questions from CSV</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="core.Services.test_service.TestQuiz.test_save_results_to_csv">
+<span class="sig-name descname"><span class="pre">test_save_results_to_csv</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mock_writer</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mock_file</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">quiz</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#core.Services.test_service.TestQuiz.test_save_results_to_csv" title="Link to this definition"></a></dt>
+<dd><p>Test saving results to CSV</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="core.Services.test_service.TestResult">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">core.Services.test_service.</span></span><span class="sig-name descname"><span class="pre">TestResult</span></span><a class="headerlink" href="#core.Services.test_service.TestResult" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Test class for Result using pytest</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="core.Services.test_service.TestResult.test_init">
+<span class="sig-name descname"><span class="pre">test_init</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#core.Services.test_service.TestResult.test_init" title="Link to this definition"></a></dt>
+<dd><p>Test Result initialization</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="core.Services.test_service.TestStatistics">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">core.Services.test_service.</span></span><span class="sig-name descname"><span class="pre">TestStatistics</span></span><a class="headerlink" href="#core.Services.test_service.TestStatistics" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Test class for Statistics using pytest</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="core.Services.test_service.TestStatistics.temp_csv_file">
+<span class="sig-name descname"><span class="pre">temp_csv_file</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">tmp_path</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#core.Services.test_service.TestStatistics.temp_csv_file" title="Link to this definition"></a></dt>
+<dd><p>Create a temporary CSV file for testing</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="core.Services.test_service.TestStatistics.test_load_scores_from_csv">
+<span class="sig-name descname"><span class="pre">test_load_scores_from_csv</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">temp_csv_file</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#core.Services.test_service.TestStatistics.test_load_scores_from_csv" title="Link to this definition"></a></dt>
+<dd><p>Test loading scores from CSV</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="core.Services.test_service.TestStatistics.test_load_scores_from_csv_not_found">
+<span class="sig-name descname"><span class="pre">test_load_scores_from_csv_not_found</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#core.Services.test_service.TestStatistics.test_load_scores_from_csv_not_found" title="Link to this definition"></a></dt>
+<dd><p>Test loading scores when file doesn’t exist</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="core.Services.test_service.TestStatistics.test_overall_accuracy">
+<span class="sig-name descname"><span class="pre">test_overall_accuracy</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#core.Services.test_service.TestStatistics.test_overall_accuracy" title="Link to this definition"></a></dt>
+<dd><p>Test overall accuracy calculation</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="core.Services.test_service.TestStatistics.test_overall_accuracy_empty">
+<span class="sig-name descname"><span class="pre">test_overall_accuracy_empty</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#core.Services.test_service.TestStatistics.test_overall_accuracy_empty" title="Link to this definition"></a></dt>
+<dd><p>Test overall accuracy with empty results</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="core.Services.test_service.TestStatistics.test_score_by_theme">
+<span class="sig-name descname"><span class="pre">test_score_by_theme</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#core.Services.test_service.TestStatistics.test_score_by_theme" title="Link to this definition"></a></dt>
+<dd><p>Test scoring by theme</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="core.Services.test_service.TestUser">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">core.Services.test_service.</span></span><span class="sig-name descname"><span class="pre">TestUser</span></span><a class="headerlink" href="#core.Services.test_service.TestUser" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Test class for User using pytest</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="core.Services.test_service.TestUser.test_answer">
+<span class="sig-name descname"><span class="pre">test_answer</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#core.Services.test_service.TestUser.test_answer" title="Link to this definition"></a></dt>
+<dd><p>Test answering a question</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="core.Services.test_service.TestUser.test_init">
+<span class="sig-name descname"><span class="pre">test_init</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#core.Services.test_service.TestUser.test_init" title="Link to this definition"></a></dt>
+<dd><p>Test User initialization</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="core.Services.test_service.TestWindowManager">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">core.Services.test_service.</span></span><span class="sig-name descname"><span class="pre">TestWindowManager</span></span><a class="headerlink" href="#core.Services.test_service.TestWindowManager" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Test class for window_manager using pytest</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="core.Services.test_service.TestWindowManager.test_init">
+<span class="sig-name descname"><span class="pre">test_init</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mock_tools</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mock_word</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mock_leaderboard</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mock_result</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mock_question</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mock_user</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mock_main</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#core.Services.test_service.TestWindowManager.test_init" title="Link to this definition"></a></dt>
+<dd><p>Test window_manager initialization</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="core.Services.test_service.TestWindowManager.test_switch_main">
+<span class="sig-name descname"><span class="pre">test_switch_main</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mock_tools</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mock_word</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mock_leaderboard</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mock_result</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mock_question</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mock_user</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mock_main</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#core.Services.test_service.TestWindowManager.test_switch_main" title="Link to this definition"></a></dt>
+<dd><p>Test switching to main window</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="core.Services.test_service.TestWordReader">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">core.Services.test_service.</span></span><span class="sig-name descname"><span class="pre">TestWordReader</span></span><a class="headerlink" href="#core.Services.test_service.TestWordReader" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Test class for word_reader functions using pytest</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="core.Services.test_service.TestWordReader.temp_docx_file">
+<span class="sig-name descname"><span class="pre">temp_docx_file</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">tmp_path</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#core.Services.test_service.TestWordReader.temp_docx_file" title="Link to this definition"></a></dt>
+<dd><p>Create a temporary DOCX file for testing</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="core.Services.test_service.TestWordReader.test_read_word_document">
+<span class="sig-name descname"><span class="pre">test_read_word_document</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mock_document</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">temp_docx_file</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#core.Services.test_service.TestWordReader.test_read_word_document" title="Link to this definition"></a></dt>
+<dd><p>Test reading Word document</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="core.Services.test_service.TestYamlExport">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">core.Services.test_service.</span></span><span class="sig-name descname"><span class="pre">TestYamlExport</span></span><a class="headerlink" href="#core.Services.test_service.TestYamlExport" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Test class for yaml_export functions using pytest</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="core.Services.test_service.TestYamlExport.temp_yaml_file">
+<span class="sig-name descname"><span class="pre">temp_yaml_file</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">tmp_path</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#core.Services.test_service.TestYamlExport.temp_yaml_file" title="Link to this definition"></a></dt>
+<dd><p>Create a temporary YAML file for testing</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="core.Services.test_service.TestYamlExport.test_export_to_yaml">
+<span class="sig-name descname"><span class="pre">test_export_to_yaml</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mock_file</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">temp_yaml_file</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#core.Services.test_service.TestYamlExport.test_export_to_yaml" title="Link to this definition"></a></dt>
+<dd><p>Test exporting data to YAML</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="generated/core.UI.windows.quiz_windows.user_window.html" class="btn btn-neutral float-left" title="core.UI.windows.quiz_windows.user_window" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="generated/core.Services.diagram_service.html" class="btn btn-neutral float-right" title="core.Services.diagram_service" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Thomas Brousse.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

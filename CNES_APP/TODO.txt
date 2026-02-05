@@ -1,0 +1,32 @@
+======= PRIORITAIRE ====================
+-> github
+Readme
+
+-> FLOWCHART
+-> FIX APPTOOLS (BUILD)
+=======================================
+
+->  Dans quiz_window.py :
+        -   Ajouter des explications pour la question dans le csv(input) et les afficher après la réponse 
+            à la question : si la réponse était bonne mettre la case de la réponse en vert, sinon mettre 
+            la case de la réponse en rouge et la bonne réponse en vert. Changer aussi la couleur de 
+            QUESTION_PROGRESS en fonction de la validité de la réponse
+            (+ images pendant le quiz ?)
+
+-> Harmosier UI entre les fenêtres
+
+-> Revoir la logique des tests pytest
+(arborescence de tests <=> vraie arborescene, ! i.e. pas tout dans un gros script ! )
+
+-> Adapter la taille des fenetres (quand on change de taille 1 fenetre les autres suivent pas)
+
+-------------- Moins Important --------------------
+-> Mieux gérer les imports/filepath
+-> Iddle animation dans la main_fenetre
+-> Shrink buttons quand hover (mettre dans un while (mouseHover && duration max) => éviter les bugs)
+-> Revoir l'UI du leaderboard
+-> Questions bonus
+
+
+
+

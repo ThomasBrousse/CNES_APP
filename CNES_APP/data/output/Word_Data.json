@@ -1,0 +1,368 @@
+{
+    "titles": [
+        "Introduction",
+        "Méthodologie",
+        "Résultats 1",
+        "Résultats 3",
+        "Quels sont les types d'ergol"
+    ],
+    "paragraphs": [
+        "Nombre total d'exemplaires : 3",
+        "modifications",
+        "Documents 1",
+        "Documents 2",
+        "GLOSSAIRE",
+        "ABREV",
+        "SOMMAIRE",
+        "1\tIntroduction\t9",
+        "2\tMéthodologie\t9",
+        "3\tRésultats 1\t9",
+        "4\tRésultats 3\t10",
+        "4.1\tQuels sont les types d'ergol\t11",
+        "INDEX des Figures",
+        "Figure 3-1 : Lanceur Véga\t9",
+        "Figure 4-1 : Lanceur Topaze\t11",
+        "INDEX des Tableaux",
+        "Tableau 3-1 : Récapitulatif 1\t10",
+        "Tableau 4-1 : Récapitulatif 2\t11",
+        "Ce document est un exemple",
+        "Le paragraphe est le premier de ce celui ci",
+        "Figure 3-1 : Lanceur Véga",
+        "Tableau 3-1 : Récapitulatif 1",
+        "Il est représenté le lanceur.",
+        "Figure 4-1 : Lanceur Topaze",
+        "Tableau 4-1 : Récapitulatif 2",
+        "Le paragraphe est le premier du paragraphe Resultats 3",
+        "Toutes ces infos proviennent du site CNES-CSG.\n",
+        "Cette recherche peut etre effectuée",
+        " --- FIN DU DOC --"
+    ],
+    "images": [
+        "c:\\Users\\SIR\\Desktop\\3A\\PFE\\CNES_APP\\CNES_APP\\data\\output\\extracted_images\\image_rId18.png",
+        "c:\\Users\\SIR\\Desktop\\3A\\PFE\\CNES_APP\\CNES_APP\\data\\output\\extracted_images\\image_rId19.png"
+    ],
+    "tables": [
+        [
+            [
+                "",
+                "DATE ET SIGNATURE",
+                "",
+                "DIFFUSION",
+                "NB"
+            ],
+            [
+                "Prep",
+                "M. Dupont\n\n\n\n\nMars",
+                "",
+                "Mars",
+                "2"
+            ],
+            [
+                "Prep",
+                "M. Dupont\n\n\n\n\nMars",
+                "",
+                "Saturne",
+                "1"
+            ],
+            [
+                "Prep",
+                "M. Dupont\n\n\n\n\nMars",
+                "",
+                "",
+                ""
+            ],
+            [
+                "Prep",
+                "M. Dupont\n\n\n\n\nMars",
+                "",
+                "",
+                ""
+            ],
+            [
+                "Prep",
+                "M. Dupont\n\n\n\n\nMars",
+                "",
+                "",
+                ""
+            ],
+            [
+                "Prep",
+                "M. Dupont\n\n\n\n\nMars",
+                "",
+                "",
+                ""
+            ],
+            [
+                "Prep",
+                "M. Dupont\n\n\n\n\nMars",
+                "",
+                "",
+                ""
+            ],
+            [
+                "Verif",
+                "Per1\n\n\n\n\nMars",
+                "",
+                "",
+                ""
+            ],
+            [
+                "Verif",
+                "Per1\n\n\n\n\nMars",
+                "",
+                "",
+                ""
+            ],
+            [
+                "Verif",
+                "Per1\n\n\n\n\nMars",
+                "",
+                "",
+                ""
+            ],
+            [
+                "Verif",
+                "Per1\n\n\n\n\nMars",
+                "",
+                "",
+                ""
+            ],
+            [
+                "Verif",
+                "Per1\n\n\n\n\nMars",
+                "",
+                "",
+                ""
+            ],
+            [
+                "Verif",
+                "Per1\n\n\n\n\nMars",
+                "",
+                "",
+                ""
+            ],
+            [
+                "Verif",
+                "Per1\n\n\n\n\nMars",
+                "",
+                "",
+                ""
+            ],
+            [
+                "Qual",
+                "Sans Objet",
+                "",
+                "",
+                ""
+            ],
+            [
+                "Qual",
+                "Sans Objet",
+                "",
+                "",
+                ""
+            ],
+            [
+                "Qual",
+                "Sans Objet",
+                "",
+                "",
+                ""
+            ],
+            [
+                "Qual",
+                "Sans Objet",
+                "",
+                "",
+                ""
+            ],
+            [
+                "Qual",
+                "Sans Objet",
+                "",
+                "",
+                ""
+            ],
+            [
+                "Qual",
+                "Sans Objet",
+                "",
+                "",
+                ""
+            ],
+            [
+                "Qual",
+                "Sans Objet",
+                "",
+                "",
+                ""
+            ],
+            [
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            [
+                "Aut.",
+                "Pers2\n\n\n\n\nMars\n\n\n",
+                "",
+                "",
+                ""
+            ],
+            [
+                "Aut.",
+                "Pers2\n\n\n\n\nMars\n\n\n",
+                "",
+                "",
+                ""
+            ],
+            [
+                "Aut.",
+                "Pers2\n\n\n\n\nMars\n\n\n",
+                "",
+                "",
+                ""
+            ],
+            [
+                "Aut.",
+                "Pers2\n\n\n\n\nMars\n\n\n",
+                "",
+                "",
+                ""
+            ],
+            [
+                "Aut.",
+                "Pers2\n\n\n\n\nMars\n\n\n",
+                "",
+                "",
+                ""
+            ],
+            [
+                "Aut.",
+                "Pers2\n\n\n\n\nMars\n\n\n",
+                "",
+                "",
+                ""
+            ],
+            [
+                "Aut.",
+                "Pers2\n\n\n\n\nMars\n\n\n",
+                "",
+                "",
+                ""
+            ],
+            [
+                "Aut.",
+                "Pers2\n\n\n\n\nMars\n\n\n",
+                "",
+                "",
+                ""
+            ]
+        ],
+        [
+            [
+                "VERSION",
+                "DATE",
+                "CHAPITRES MODIFIÉS / RAISON / NATURE DE L’ÉVOLUTION"
+            ],
+            [
+                "NOT",
+                "YET",
+                "IMPLEMENTED"
+            ]
+        ],
+        [
+            [
+                "RÉFÉRENCE",
+                "RÉFÉRENCE",
+                "TITRE DU DOCUMENT"
+            ],
+            [
+                "",
+                "",
+                ""
+            ]
+        ],
+        [
+            [
+                "RÉFÉRENCE",
+                "RÉFÉRENCE",
+                "TITRE DU DOCUMENT"
+            ],
+            [
+                "",
+                "",
+                ""
+            ]
+        ],
+        [
+            [
+                "TERME",
+                "DÉFINITION"
+            ],
+            [
+                "",
+                ""
+            ],
+            [
+                "",
+                ""
+            ]
+        ],
+        [
+            [
+                "SIGLE / ABRÉVIATION",
+                "DÉFINITION"
+            ],
+            [
+                "python",
+                ""
+            ],
+            [
+                "",
+                ""
+            ]
+        ],
+        [
+            [
+                "Lanceur",
+                "Ergol",
+                "Année"
+            ],
+            [
+                "Vega",
+                "Propergol",
+                "2012"
+            ],
+            [
+                "Fusée Sonde",
+                "liquide",
+                "1968"
+            ]
+        ],
+        [
+            [
+                "Satellite",
+                "Année",
+                "Lanceur"
+            ],
+            [
+                "JWST",
+                "2021",
+                "Ariane5"
+            ],
+            [
+                "Galileo 19-22",
+                "2021",
+                "Soyuz"
+            ],
+            [
+                "Galiléo",
+                "2025",
+                "Ariane6"
+            ]
+        ]
+    ]
+}
